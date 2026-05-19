@@ -8,7 +8,7 @@ class Todo(Base):
 
     id:Mapped[int]=mapped_column(Integer,primary_key=True,index=True,autoincrement=True)
     title:Mapped[str]=mapped_column(String,nullable=False)
-    tasks:Mapped[list['Task']]=relationship('Task',back_populates='todo')
+    tasks:Mapped[list['Task']]=relationship('Task',back_populates='todo',lazy='joined')
     created_at:Mapped[datetime]=mapped_column(DateTime(timezone=True),default=lambda:datetime.now(timezone.utc))
 
 class Task(Base):

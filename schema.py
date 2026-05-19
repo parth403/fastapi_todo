@@ -26,7 +26,4 @@ class TaskCreate(BaseModel):
 class TaskUpdate(BaseModel):
     completed:bool=False
 
-class Formdata(BaseModel):
-    username:str
-    password:str
     
